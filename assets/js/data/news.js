@@ -219,8 +219,8 @@
         en: "What are the main research directions of the lab?"
       },
       answer: {
-        zh: "实验室目前聚焦四个主要研究方向：1）精准农业与植物病害检测——利用计算机视觉和深度学习技术实现农作物病虫害的智能识别；2）遥感目标检测——基于卫星和无人机影像的地表目标检测与变化分析；3）医学图像分析——面向临床的医学影像分割与辅助诊断；4）红外目标检测与跨模态感知——复杂天气和夜间环境下的目标检测。此外，我们也关注多模态大模型、自监督学习、轻量化网络等基础前沿方向。",
-        en: "The lab currently focuses on four main research directions: 1) Precision agriculture and plant disease detection — using computer vision and deep learning for intelligent crop disease recognition; 2) Remote sensing object detection — surface target detection and change analysis based on satellite and UAV imagery; 3) Medical image analysis — clinical-oriented medical image segmentation and computer-aided diagnosis; 4) Infrared target detection and cross-modal perception — object detection in complex weather and nighttime environments. We also follow frontier directions such as multimodal foundation models, self-supervised learning, and lightweight networks."
+        zh: "实验室聚焦五个主要研究方向：精准农业与植物病害检测、遥感目标检测、医学图像分析、红外目标检测和工业缺陷识别。此外，我们也关注多模态大模型、自监督学习、轻量化网络等基础前沿方向。",
+        en: "The lab focuses on five main research areas: precision agriculture and plant disease detection, remote sensing object detection, medical image analysis, infrared target detection, and industrial defect recognition. We also follow frontier directions such as multimodal foundation models, self-supervised learning, and lightweight networks."
       }
     },
     {

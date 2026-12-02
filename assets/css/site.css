@@ -726,8 +726,8 @@ li.publication:hover .publication-link {
 }
 .research-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 28px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 20px;
 }
 /* H5：研究方向卡片红色外边框，标识模块边界 */
 .research-item {
@@ -748,6 +748,7 @@ li.publication:hover .publication-link {
   font-size: 22px;
   margin: 20px 12px 8px;
   text-align: center;
+  text-wrap: balance;
 }
 .research-item small {
   display: block;
@@ -1220,6 +1221,7 @@ select {
 }
 .footer-logo-slot img {
   width: 100%;
+  max-width: 220px;
   height: auto;
 }
 /* 第3栏：微信二维码（上红底白字标题 + 下二维码图） */

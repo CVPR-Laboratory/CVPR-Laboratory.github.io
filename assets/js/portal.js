@@ -445,10 +445,11 @@
     var c = D().CONTACT;
     var s = "";
     s += '<div class="container footer-main">';
-    /* 第1栏：上下结构，上方 Logo 占位，下方实验室名 + 学院 */
-    s += '<div class="footer-brand"><div class="footer-logo-slot"><span class="footer-logo-hint">';
-    s += C("实验室 Logo（预留位置）", "Lab Logo (reserved)");
-    s += '</span></div><div><h2>';
+    s += '<div class="footer-brand"><div class="footer-logo-slot"><img src="';
+    s += url("assets/images/brand/cviu-logo.png");
+    s += '" width="1769" height="1024" loading="lazy" decoding="async" alt="';
+    s += E(C("CVIU 实验室标志", "CVIU Laboratory logo"));
+    s += '"></div><div><h2>';
     s += lab("name");
     s += "</h2>";
     s += p(
@@ -573,7 +574,14 @@
       : "";
     var roleNote =
       r.role
-        ? '<span class="publication-role-note">（' + E(r.role) + "）</span>"
+        ? '<span class="publication-role-note">（' + E(r.role === "主持" ? C("主持", "Principal Investigator") : r.role === "参与" ? C("参与", "Participant") : r.role) + "）</span>"
+        : "";
+    var projectDetails =
+      r.type === "project"
+        ? [
+            r.period && C("项目周期：", "Project period: ") + r.period,
+            r.fundingCny && C("经费：" + r.fundingCny / 10000 + " 万元", "Funding: CNY " + r.fundingCny.toLocaleString("en-US")),
+          ].filter(Boolean).join(" · ")
         : "";
     var inner =
       '<div class="publication-time"><span class="pub-month">' +
@@ -582,11 +590,12 @@
       E(L(r.title)) +
       roleNote +
       (dateNote ? '<span class="publication-date-note">' + E(dateNote) + "</span>" : "") +
-      '</h3><p class="publication-venue">' +
-      E(r.venue) +
-      '</p><p class="publication-authors">' +
+      "</h3>" +
+      (r.venue ? '<p class="publication-venue">' + E(r.venue) + "</p>" : "") +
+      '<p class="publication-authors">' +
       E(r.authors) +
       "</p>" +
+      (projectDetails ? '<p class="publication-authors">' + E(projectDetails) + "</p>" : "") +
       pdfHtml +
       "</div>" +
       '<div class="publication-thumb" aria-hidden="true">' +
@@ -673,8 +682,8 @@
     return (
       lab("name") +
       (lang === "en"
-        ? " at the " + lab("department") + ", " + lab("university") + " conducts research in computer vision, pattern recognition, deep learning, and intelligent perception. Its research covers precision agriculture, remote sensing, medical imaging, and infrared target detection, connecting algorithm development with applications and postgraduate education."
-        : "依托" + lab("university") + lab("department") + "，围绕计算机视觉、模式识别、深度学习与智能感知开展研究。实验室重点关注精准农业与植物病害检测、遥感目标检测、医学图像分析和红外目标检测，结合算法研究与场景应用开展研究生培养与学术交流。")
+        ? " at the " + lab("department") + ", " + lab("university") + " conducts research in computer vision, pattern recognition, deep learning, and intelligent perception. Its research covers precision agriculture, remote sensing, medical imaging, infrared target detection, and industrial defect recognition, connecting algorithm development with applications and postgraduate education."
+        : "依托" + lab("university") + lab("department") + "，围绕计算机视觉、模式识别、深度学习与智能感知开展研究。实验室重点关注精准农业与植物病害检测、遥感目标检测、医学图像分析、红外目标检测和工业缺陷识别，结合算法研究与场景应用开展研究生培养与学术交流。")
     );
   }
   function home() {
@@ -938,6 +947,15 @@
         ),
     );
   }
+  function researchMemberList(ids) {
+    var links = (ids || []).map(function (id) {
+      var member = D().PEOPLE.find(function (p) { return p.id === id; });
+      return member && a(memberUrl(member), L(member.name));
+    }).filter(Boolean);
+    return links.length
+      ? "<h3>" + C("相关研究人员", "Researchers") + "</h3>" + "<p>" + links.join(" · ") + "</p>"
+      : "";
+  }
   function research() {
     return layout(
       "research",
@@ -959,14 +977,7 @@
                     }) + 1;
                   })
                 )
-              : 1,
-            members = (r.members || [])
-              .map(function (n) {
-                return D().PEOPLE.find(function (p) {
-                  return p.name.en === n;
-                });
-              })
-              .filter(Boolean);
+              : 1;
           return section(
             r.id,
             L(r.title),
@@ -987,20 +998,10 @@
               C("应用场景", "Applications") +
               "</h3>" +
               ul(L(r.applications)) +
-              (members.length
-                ? "<h3>" +
-                  C("相关研究人员", "Researchers") +
-                  "</h3><p>" +
-                  members
-                    .map(function (m) {
-                      return a(memberUrl(m), L(m.name));
-                    })
-                    .join(" · ") +
-                  "</p>"
-                : "") +
+              researchMemberList(r.members) +
               (related.length
                 ? "<h3>" +
-                  C("代表性成果", "Selected Publications") +
+                  C("代表性成果", "Selected Research Outputs") +
                   "</h3>" +
                   publications(related, relatedStart)
                 : "") +
@@ -1304,9 +1305,9 @@
       all = isNews ? publicNews() : records();
     var years = [
       ...new Set(
-        all.map(function (r) {
+      all.map(function (r) {
           return isNews ? r.date.slice(0, 4) : r.year;
-        }),
+        }).filter(Boolean),
       ),
     ]
       .sort()

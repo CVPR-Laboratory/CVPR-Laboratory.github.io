@@ -16,7 +16,7 @@ vm.runInContext(fs.readFileSync("assets/js/portal.js", "utf8"), context, {
 });
 const view = context.window.CVPR_VIEW,
   data = context.window.CVPR_DATA,
-  version = "20261126";
+  version = "20261202-research5";
 const escape = (v) =>
   String(v).replace(
     /[&<>"']/g,
@@ -29,6 +29,7 @@ const dataFiles = [
   "images",
   "research",
   "people",
+  "lab",
   "achievements",
   "news",
   "contact",
